@@ -8,7 +8,7 @@
 | 引擎 | Unity **2022.3.62f3c1**（Windows）· URP 14.0.12 · Input System 1.14.2 · TMP 3.0.7 · uGUI 1.0.0 |
 | 程序集 | 无 `.asmdef`：运行时代码全部进 `Assembly-CSharp`，`Assets/Game/Editor/*` 进 `Assembly-CSharp-Editor` |
 | 代码规模 | `Assets/Game/**/*.cs` ≈ 69 个文件（66 运行时 + 3 Editor），约 9000 行 |
-| 版本控制 | 工程目录**没有 `.git`**（不要依赖 git diff / 回滚） |
+| 版本控制 | **git**（已 `git init`，分支 `master`，初始提交 `35d7c1c`）；根目录 `.gitignore` 忽略 `Library/`、`Logs/`、`Build/`、`Builds/`、`obj/`、`UserSettings/`、`.idea/`、`*.csproj`、`*.sln`、`.loomy-skill-learned-*` 与 `Assets/StreamingAssets/GameAssets/`（生成物）；`Assets/**/*.meta` 必须入库 |
 | 语言 | 注释、XML 文档、UI 文案、文档全部**中文** |
 
 ---
@@ -145,10 +145,11 @@ Asset/         Panel/（预制体，生成物）、Prefab/（hero、geblin）、
 
 ## 6. 生成物 / 别手改（也别提交成"改动"）
 
-- `Assets/Game/Asset/Panel/*.prefab`（`UIPanelPrefabBuilder` 生成，重建会覆盖）、`Assets/Game/Asset/Sprite/Rounded16.png`（生成）
-- `Assets/StreamingAssets/GameAssets/gameassets`（`GameAssetBundleBuilder` 生成；构建前自动生成）
-- `Library/`、`obj/`、`Logs/`、`Temp/`、`Build/`、`Builds/`、`UserSettings/`、`*.csproj`、`*.sln`
-- `.loomy-skill-learned-*`（工具侧技能快照目录，别动）
+- `Assets/Game/Asset/Panel/*.prefab`（`UIPanelPrefabBuilder` 生成，重建会覆盖）、`Assets/Game/Asset/Sprite/Rounded16.png`（生成）——**已入库的源头资产**（重建后变动属正常，随生成器一起提交）
+- `Assets/StreamingAssets/GameAssets/gameassets`（`GameAssetBundleBuilder` 生成；构建前自动生成）——**已被 `.gitignore` 忽略**，不入库
+- `Library/`、`obj/`、`Logs/`、`Temp/`、`Build/`、`Builds/`、`UserSettings/`、`*.csproj`、`*.sln`、`.idea/`——已被 `.gitignore` 忽略，不入库
+- `.loomy-skill-learned-*`（工具侧技能快照目录，别动；已被忽略）
+- 提交前先看 `git status`：不要把 `Library/`、`Build*/` 或生成资源包加进来；Unity 新生成的 `*.meta` 必须提交（否则 GUID 会变）
 - 场景 `net_server.unity` 是脚本生成的 YAML（`[Net Server]` + `ServerBootstrap`），改动请用编辑器或谨慎手改并核对 GUID。
 
 ---
