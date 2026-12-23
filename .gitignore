@@ -1,0 +1,57 @@
+# ==============================================================================
+# Unity 工程 .gitignore（Test Registry ECS Project · Unity 2022.3）
+# 规则：源码与可重建的「源头资产」入库；编辑器 / 构建产生的缓存与生成物不入库。
+# ==============================================================================
+
+# ---------------- Unity 编辑器缓存与临时目录 ----------------
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/[Pp]reviews/
+
+# ---------------- 构建输出 ----------------
+/[Bb]uild/
+/[Bb]uilds/
+*.apk
+*.aab
+*.unitypackage
+*.app
+*.exe
+*.pdb
+*.mdb
+
+# ---------------- 生成物（由 Editor 脚本重建，不入库） ----------------
+# UIPanelPrefabBuilder 生成的 Panel 预制体是源头资产、需要入库（见 Assets/Game/Asset/Panel）；
+# GameAssetBundleBuilder 生成的资产包每次构建前会自动重建，不入库。
+/Assets/StreamingAssets/GameAssets/
+/Assets/StreamingAssets/GameAssets.meta
+
+# ---------------- IDE / 解决方案文件（Unity 自动重新生成） ----------------
+/*.csproj
+/*.sln
+.vs/
+.idea/
+.vscode/
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.opendb
+*.VC.db
+*.userprefs
+
+# ---------------- 其它 ----------------
+.DS_Store
+Thumbs.db
+sysinfo.txt
+crashlytics-build.properties
+*.tmp
+
+# ---------------- 本机代理工具目录（非工程内容） ----------------
+/.loomy-skill-learned-*/
